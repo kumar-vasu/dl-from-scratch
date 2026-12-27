@@ -58,6 +58,23 @@ def softmax(Z):
     e = np.exp(Z - Z.max(axis=0, keepdims=True))
     return e / e.sum(axis=0, keepdims=True)
 
+def relu(Z):
+    """Column-wise ReLU."""
+    return np.maximum(Z, 0)
+
+def relu_backward(dA, Z):
+    """Backprop through ReLU.
+
+    Args:
+        dA: (n_l, m), per-example upstream gradient
+        Z:  (n_l, m), pre-activation from forward pass
+
+    Returns:
+        dZ: (n_l, m), per-example downstream gradient
+    """
+    dZ = np.array(dA, copy=True)
+    dZ[Z <= 0] = 0
+    return dZ
 
 def softmax_cross_entropy(Z, Y):
     """Fused softmax + cross-entropy.
